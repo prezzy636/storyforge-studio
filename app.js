@@ -107,11 +107,11 @@ $("#pageCanvas").addEventListener("touchstart",e=>{
  e.preventDefault();
  for(const t of e.changedTouches)touchPoints.set(t.identifier,touchPoint(t));
  const pts=[...touchPoints.values()];
- if(pts.length===1){const p=pts[0],l=p.target?page().layers.find(x=>x.id===p.target):null;if(l&&!l.locked){selected=l.id;inspectTab="properties";snapshot();touchDrag={id:l.id,startX:p.x,startY:p.y,x:l.x,y:l.y,rect:$("#pageCanvas").getBoundingClientRect()};renderCanvas();renderRight()}return}
+ if(pts.length===1){const p=pts[0],l=p.target?page().layers.find(x=>x.id===p.target):null;if(l&&!l.locked){selected=l.id;inspectTab="properties";snapshot();touchDrag={id:l.id,startX:p.x,startY:p.y,x:l.x,y:l.y,rect:$("#pageCanvas").getBoundingClientRect()};const activeEl=$("#pageCanvas .object[data-id=\""+l.id+"\"]");if(activeEl)activeEl.classList.add("selected");renderRight()}return}
  if(pts.length>=2){
   const first=pts[0],second=pts[1],target=first.target||second.target;
   const l=target?page().layers.find(x=>x.id===target):null;
-  if(l&&!l.locked){if(!touchPinch)snapshot();selected=l.id;inspectTab="properties";touchDrag=null;touchPinch={id:l.id,startDistance:Math.max(8,touchDistance(first,second)),x:l.x,y:l.y,w:l.w,h:l.h};renderCanvas();renderRight()}
+  if(l&&!l.locked){if(!touchPinch)snapshot();selected=l.id;inspectTab="properties";touchDrag=null;touchPinch={id:l.id,startDistance:Math.max(8,touchDistance(first,second)),x:l.x,y:l.y,w:l.w,h:l.h};const activeEl=$("#pageCanvas .object[data-id=\""+l.id+"\"]");if(activeEl)activeEl.classList.add("selected");renderRight()}
  }
 },{passive:false});
 $("#pageCanvas").addEventListener("touchmove",e=>{
@@ -120,10 +120,10 @@ $("#pageCanvas").addEventListener("touchmove",e=>{
  e.preventDefault();
  for(const t of e.changedTouches){if(touchPoints.has(t.identifier)){const old=touchPoints.get(t.identifier);touchPoints.set(t.identifier,{...old,x:t.clientX,y:t.clientY})}}
  const pts=[...touchPoints.values()];
- if(touchPinch&&pts.length>=2){const l=page().layers.find(x=>x.id===touchPinch.id);if(l){const scale=touchDistance(pts[0],pts[1])/touchPinch.startDistance;l.w=Math.max(2,Math.min(100,touchPinch.w*scale));l.h=Math.max(2,Math.min(100,touchPinch.h*scale));l.x=touchPinch.x-(l.w-touchPinch.w)/2;l.y=touchPinch.y-(l.h-touchPinch.h)/2;renderCanvas()}return}
- if(touchDrag&&pts.length===1){const p=pts[0],l=page().layers.find(x=>x.id===touchDrag.id);if(l){const dx=(p.x-touchDrag.startX)/touchDrag.rect.width*100,dy=(p.y-touchDrag.startY)/touchDrag.rect.height*100;l.x=Math.max(-100,Math.min(100,touchDrag.x+dx));l.y=Math.max(-100,Math.min(100,touchDrag.y+dy));renderCanvas()}}
+ if(touchPinch&&pts.length>=2){const l=page().layers.find(x=>x.id===touchPinch.id);if(l){const scale=touchDistance(pts[0],pts[1])/touchPinch.startDistance;l.w=Math.max(2,Math.min(100,touchPinch.w*scale));l.h=Math.max(2,Math.min(100,touchPinch.h*scale));l.x=touchPinch.x-(l.w-touchPinch.w)/2;l.y=touchPinch.y-(l.h-touchPinch.h)/2;const el=$("#pageCanvas .object[data-id=\""+l.id+"\"]");if(el){el.style.left=l.x+"%";el.style.top=l.y+"%";el.style.width=l.w+"%";el.style.height=l.h+"%"}}return}
+ if(touchDrag&&pts.length===1){const p=pts[0],l=page().layers.find(x=>x.id===touchDrag.id);if(l){const dx=(p.x-touchDrag.startX)/touchDrag.rect.width*100,dy=(p.y-touchDrag.startY)/touchDrag.rect.height*100;l.x=Math.max(-100,Math.min(100,touchDrag.x+dx));l.y=Math.max(-100,Math.min(100,touchDrag.y+dy));const el=$("#pageCanvas .object[data-id=\""+l.id+"\"]");if(el){el.style.left=l.x+"%";el.style.top=l.y+"%"}}}
 },{passive:false});
-function finishTouch(e){for(const t of e.changedTouches)touchPoints.delete(t.identifier);if(!touchPoints.size){if(touchPinch||touchDrag){touchPinch=null;touchDrag=null;saveLocal();renderRight()}}}
+function finishTouch(e){for(const t of e.changedTouches)touchPoints.delete(t.identifier);if(!touchPoints.size){if(touchPinch||touchDrag){touchPinch=null;touchDrag=null;saveLocal();renderCanvas();renderRight()}}}
 $("#pageCanvas").addEventListener("touchend",finishTouch,{passive:true});
 $("#pageCanvas").addEventListener("touchcancel",finishTouch,{passive:true});
 $("#pageCanvas").addEventListener("pointerdown",e=>{if(e.pointerType==="touch"&&!drawMode)return;let el=e.target.closest(".object");if(drawMode){e.preventDefault();let r=$("#pageCanvas").getBoundingClientRect();drawing={rect:r,points:[[((e.clientX-r.left)/r.width)*100,((e.clientY-r.top)/r.height)*100]]};try{$("#pageCanvas").setPointerCapture(e.pointerId)}catch(err){}return}if(!el){selected=null;render();return}let l=page().layers.find(x=>x.id===el.dataset.id);if(!l)return;selected=l.id;if(l.locked){render();return}inspectTab="properties";$$("[data-inspect]").forEach(b=>b.classList.toggle("active",b.dataset.inspect==="properties"));if(e.target.isContentEditable)return;let handle=e.target.closest(".resize");let direction=handle?.dataset.handle||null;snapshot();drag={id:l.id,startX:e.clientX,startY:e.clientY,x:l.x,y:l.y,w:l.w,h:l.h,direction,rect:$("#pageCanvas").getBoundingClientRect()};$("#pageCanvas").setPointerCapture(e.pointerId);renderCanvas();renderRight();$("#selectionLabel").textContent=l.name});
