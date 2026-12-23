@@ -4,6 +4,10 @@ A free, local-first illustrated book studio combining a layer-based art canvas w
 
 ## Open the app
 
+StoryForge is being prepared as an installable Progressive Web App (PWA). On a supported Android browser, open the published site, use the browser menu, and choose **Install app** or **Add to Home screen**. The service worker caches the application shell for repeat/offline launches. Your book projects remain stored locally on the device; clearing browser site data can remove them, so export JSON backups regularly.
+
+
+
 Once GitHub Pages is enabled, visit:
 
 https://prezzy636.github.io/storyforge-studio/
@@ -60,6 +64,9 @@ EPUB export is basic and should be checked with EPUBCheck and Ace by DAISY befor
 The prototype is being moved from one large HTML file into a multi-language, modular codebase. The current browser version keeps the same interface and behavior while its files are separated:
 
 - `index.html` — application shell and semantic structure.
+- `manifest.webmanifest`, `sw.js`, and `pwa-register.js` — install metadata, offline application-shell caching, and service-worker registration.
+- `icons/storyforge.svg` — scalable app icon.
+- `backend/` — optional Python FastAPI service prototype for server-side validation; the browser editor does not require it.
 - `styles.css` — responsive workspace, panels, canvas, and mobile styling.
 - `app.js` — current interactive editor runtime (being migrated incrementally).
 - `src/core/*.ts` — typed document model, object geometry, and project validation.
@@ -75,5 +82,5 @@ npm install
 npm run typecheck
 ```
 
-The existing GitHub Pages version remains a static browser app. The TypeScript core is the foundation for the next stages: a shared editor engine, richer object tools, safer project imports, and eventually a React + TypeScript interface. The migration is incremental so the current book editor is not discarded or replaced with an unfinished screen.
+The existing GitHub Pages version remains a static browser app and does not require a server. The optional Python service is a separate development/deployment component and is not hosted by GitHub Pages. The TypeScript core is the foundation for the next stages: a shared editor engine, richer object tools, safer project imports, and eventually a React + TypeScript interface. The migration is incremental so the current book editor is not discarded or replaced with an unfinished screen.
 
