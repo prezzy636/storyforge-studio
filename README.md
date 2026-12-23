@@ -1,6 +1,6 @@
 # StoryForge Studio
 
-A free, local-first illustrated storybook editor. This is an early browser-based prototype designed to work on phones and laptops.
+A free, local-first illustrated book studio combining a layer-based art canvas with a multi-page book layout and publishing workspace. It is an early browser prototype intended to adapt to phone, tablet, and desktop screens.
 
 ## Open the app
 
@@ -8,17 +8,27 @@ Once GitHub Pages is enabled, visit:
 
 https://prezzy636.github.io/storyforge-studio/
 
-## Current prototype features
+## Current prototype
 
-- Multiple book pages: add, duplicate, and delete pages.
-- Add heading, text, illustration, and spacer blocks.
-- Edit text, size, and alignment.
-- Add image alternative text, decorative-image flags, and captions.
-- Reorder content blocks.
-- Save a draft in the current browser using local storage.
-- Export/import a JSON backup.
-- Print pages or save them as PDF.
-- Export a basic EPUB 3 package (requires an internet connection to load JSZip).
+### Art and layers
+- Add editable text, imported images, vector-style shapes, freehand strokes, canvas panels, and simple 2.5D primitives.
+- Select and move objects on the page; resize with the corner handle.
+- Keep each object on its own layer; reorder, hide, lock, duplicate, and delete layers.
+- Adjust position, size, rotation, skew, corner roundness, opacity, blur, fill/tint, and blend mode.
+- Edit text, font size, typeface, weight, and alignment.
+- Change an image's fit mode or replace it without rebuilding its layout.
+
+### Book layout
+- Add, duplicate, delete, and navigate pages.
+- Set page names, page dimensions, and page backgrounds.
+- Use page thumbnails, zoom controls, safe-area guides, and a preview/print view.
+- Add book title, author, language, description, and rights metadata.
+
+### Saving and export
+- Autosave locally in the current browser.
+- Download and reopen an editable StoryForge JSON project backup.
+- Print all pages or save them as a PDF through the browser print dialog.
+- Export a basic EPUB 3 starter package (loads JSZip from a CDN, so this step needs an internet connection).
 
 ## Enable the online preview
 
@@ -33,11 +43,14 @@ GitHub Pages is available for public repositories on GitHub Free. See the [offic
 
 ## Important limitations
 
-This is an early prototype, not a finished publishing product. EPUB export is basic and must be checked with EPUBCheck and Ace by DAISY before distribution. PDF accessibility depends on the browser's print-to-PDF output and is not guaranteed. Project data is stored in the browser on the device; use JSON backups to move work between devices. Images are embedded in the project data and can make backups large.
+This is an early prototype, not a replacement for the full brush engine in Krita or the complete image/layout engines in Sloom Studio and LayoutSplat. Freehand drawing is currently a simple stroke tool; the 3D-style objects are editable 2.5D primitives, not a full 3D modelling system. Masks, advanced vector path editing, true 3D meshes, professional color management, print-production bleed controls, and full EPUB layout fidelity are future work.
+
+EPUB export is basic and should be checked with EPUBCheck and Ace by DAISY before distribution. PDF accessibility depends on the browser's print-to-PDF output and is not guaranteed. Project data is stored in the browser on the device; use JSON backups to move work between devices. Embedded images can make backups large. GitHub Pages hosts the app files; the project content remains in the user's browser unless they export a backup.
 
 ## Project principles
 
 - Free to use; no paid backend or account required to edit.
-- Local-first storage.
-- Lightweight interface for phones and desktop browsers.
-- Accessibility checks are guidance, not a certification.
+- Local-first project data and user-owned backups.
+- One shared project for art layers and book pages.
+- Responsive layout for portrait and landscape screens, plus desktop browsers.
+- Accessibility checks are guidance, not certification.
