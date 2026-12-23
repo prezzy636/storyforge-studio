@@ -54,3 +54,26 @@ EPUB export is basic and should be checked with EPUBCheck and Ace by DAISY befor
 - One shared project for art layers and book pages.
 - Responsive layout for portrait and landscape screens, plus desktop browsers.
 - Accessibility checks are guidance, not certification.
+
+## Codebase architecture
+
+The prototype is being moved from one large HTML file into a multi-language, modular codebase. The current browser version keeps the same interface and behavior while its files are separated:
+
+- `index.html` — application shell and semantic structure.
+- `styles.css` — responsive workspace, panels, canvas, and mobile styling.
+- `app.js` — current interactive editor runtime (being migrated incrementally).
+- `src/core/*.ts` — typed document model, object geometry, and project validation.
+- `package.json` and `tsconfig.json` — development scripts and strict TypeScript configuration.
+- `.github/workflows/typecheck.yml` — automatic TypeScript checks on pushes and pull requests.
+
+### Development
+
+Install Node.js, then run:
+
+```bash
+npm install
+npm run typecheck
+```
+
+The existing GitHub Pages version remains a static browser app. The TypeScript core is the foundation for the next stages: a shared editor engine, richer object tools, safer project imports, and eventually a React + TypeScript interface. The migration is incremental so the current book editor is not discarded or replaced with an unfinished screen.
+
